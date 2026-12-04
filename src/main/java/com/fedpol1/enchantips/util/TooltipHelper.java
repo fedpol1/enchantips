@@ -103,8 +103,8 @@ public abstract class TooltipHelper {
     }
 
     public static MutableComponent buildGrindingExperience(int powerSum) {
-        int lowerBound = (int) Math.ceil((double) powerSum / 2.0);
-        int upperBound = lowerBound * 2 - 1;
+        int lowerBound = Math.max(0, (int) Math.ceil((double) powerSum / 2.0));
+        int upperBound = Math.max(0, lowerBound * 2 - 1);
         String key = lowerBound == upperBound ? TooltipHelper.GRINDING_EXPERIENCE_SINGLE_TOOLTIP : TooltipHelper.GRINDING_EXPERIENCE_TOOLTIP;
         MutableComponent lowerText = MutableComponent.create(new PlainTextContents.LiteralContents(Integer.toString(lowerBound)));
         MutableComponent upperText = MutableComponent.create(new PlainTextContents.LiteralContents(Integer.toString(upperBound)));

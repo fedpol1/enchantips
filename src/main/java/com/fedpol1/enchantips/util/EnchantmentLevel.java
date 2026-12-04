@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 
@@ -39,6 +40,10 @@ public class EnchantmentLevel implements Comparable<EnchantmentLevel> {
             if(optional.isEmpty()) { throw new IllegalStateException("Could not construct EnchantmentLevel: client & server enchantment optionals are both empty."); }
         }
         return new EnchantmentLevel(optional.get(), l);
+    }
+
+    public static EnchantmentLevel of(EnchantmentInstance instance) {
+        return EnchantmentLevel.of(instance.enchantment().value(), instance.level());
     }
 
     public static ArrayList<EnchantmentLevel> ofList(ItemEnchantments component) {

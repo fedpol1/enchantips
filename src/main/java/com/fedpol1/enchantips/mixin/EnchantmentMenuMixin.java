@@ -98,7 +98,7 @@ public abstract class EnchantmentMenuMixin implements EnchantmentMenuAccess {
                 this.costs[slot]
         );
         List<Component> hint = enchantmentInstances.stream()
-                .map((instance) -> EnchantmentLevel.of(instance.enchantment().value(), instance.level()))
+                .map(EnchantmentLevel::of)
                 .filter((el) -> el.getEnchantment() != (hintHolder == null ? null : hintHolder.value()))
                 .map(EnchantmentAppearanceHelper::getName).toList();
 
