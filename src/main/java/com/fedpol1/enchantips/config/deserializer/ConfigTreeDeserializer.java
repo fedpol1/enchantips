@@ -70,8 +70,7 @@ public class ConfigTreeDeserializer implements JsonDeserializer<ConfigTree> {
 
     private static void fix(JsonElement json) throws IllegalStateException, ClassCastException {
         JsonObject root = json.getAsJsonObject();
-        JsonElement tooltips = root.get("tooltips");
-        if(tooltips == null) { return; } // don't try to fix if config is already fixed
+        if(root.get("tooltips") == null) { return; } // don't try to fix if config is already fixed
         for(Map.Entry<String, String> entry : ConfigTreeDeserializer.FIXERS.entrySet()) {
             String[] keyPath = entry.getKey().split("/");
             String[] valuePath = entry.getValue().split("/");

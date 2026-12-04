@@ -132,7 +132,7 @@ public abstract class EnchantmentMenuMixin implements EnchantmentMenuAccess {
         List<Component> hint = new ArrayList<>();
         for(EnchantmentLevel levelData : levels) {
             MutableComponent text = (MutableComponent) EnchantmentAppearanceHelper.getName(levelData);
-            if (ModOption.ENCHANTING_POWER_SWITCH.getValue()) {
+            if (ModOption.ENCHANTING_POWER_SWITCH.getValue() && !ModOption.POWER_SWITCH.getValue()) { // avoid redundant tooltips
                 text.append(" ").append(TooltipHelper.buildModifiedLevelForEnchantment(
                         levelData.getLowestModifiedLevel(), levelData.getHighestModifiedLevel()
                 ));

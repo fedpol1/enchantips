@@ -18,6 +18,9 @@ public abstract class TooltipHelper {
     public static final String ENCHANTABILITY_TOOLTIP = EnchantipsClient.MODID + ".tooltip.enchantability";
     public static final String GRINDING_EXPERIENCE_TOOLTIP = EnchantipsClient.MODID + ".tooltip.grinding_experience";
     public static final String GRINDING_EXPERIENCE_SINGLE_TOOLTIP = EnchantipsClient.MODID + ".tooltip.grinding_experience.single";
+    public static final String ANVIL_COST_TOOLTIP = EnchantipsClient.MODID + ".tooltip.anvil_cost";
+    public static final String WEIGHT_TOOLTIP = EnchantipsClient.MODID + ".tooltip.weight";
+    public static final String POWER_TOOLTIP = EnchantipsClient.MODID + ".tooltip.power";
     public static final String MODIFIED_LEVEL_TOOLTIP = EnchantipsClient.MODID + ".tooltip.modified_level";
     public static final String MODIFIED_LEVEL_SINGLE_TOOLTIP = EnchantipsClient.MODID + ".tooltip.modified_level.single";
     public static final String MODIFIED_LEVEL_FOR_ENCHANTMENT_TOOLTIP = EnchantipsClient.MODID + ".tooltip.modified_level.for_enchantment";
@@ -29,15 +32,31 @@ public abstract class TooltipHelper {
     public static final String SCROLLABLE_TOOLTIP_START = EnchantipsClient.MODID + ".tooltip.scrollable.start";
     public static final Identifier ANVIL_COST_SYMBOL = Identifier.fromNamespaceAndPath(EnchantipsClient.MODID, Symbols.DIRECTORY + "/tooltip/anvil_cost");
     public static final Identifier WEIGHT_SYMBOL = Identifier.fromNamespaceAndPath(EnchantipsClient.MODID, Symbols.DIRECTORY + "/tooltip/weight");
+    public static final Identifier POWER_SYMBOL = Identifier.fromNamespaceAndPath(EnchantipsClient.MODID, Symbols.DIRECTORY + "/tooltip/power");
 
-    public static MutableComponent buildSymbolledNumber(Identifier symbol, int value, int numberColor) {
+    public static MutableComponent buildSymbolledNumber(Identifier symbol, String key, int value, int numberColor) {
         Style style = Style.EMPTY.withColor(numberColor);
         if(ModOption.SWATCHES_SWITCH.getValue()) {
             style = Style.EMPTY.withColor(ModOption.SWATCHES_FALLBACK_COLOR.getValue().getRGB());
         }
-        return Component.object(new AtlasSprite(Identifier.parse("gui"), symbol)).setStyle(style)
-                .append(Component.literal(" ").withStyle(Style.EMPTY.withFont(Symbols.FONT)))
-                .append(Component.literal(Integer.toString(value)));
+        return Component.translatable(key,
+                Component.object(new AtlasSprite(Identifier.parse("gui"), symbol)).setStyle(style)
+                        .append(Component.literal(" ").withStyle(Style.EMPTY.withFont(Symbols.FONT))),
+                Component.literal(Integer.toString(value))
+                );
+    }
+
+    public static MutableComponent buildSymbolledNumberRange(Identifier symbol, String key, int lower, int upper, int numberColor) {
+        Style style = Style.EMPTY.withColor(numberColor);
+        if(ModOption.SWATCHES_SWITCH.getValue()) {
+            style = Style.EMPTY.withColor(ModOption.SWATCHES_FALLBACK_COLOR.getValue().getRGB());
+        }
+        return Component.translatable(key,
+                Component.object(new AtlasSprite(Identifier.parse("gui"), symbol)).setStyle(style)
+                        .append(Component.literal(" ").withStyle(Style.EMPTY.withFont(Symbols.FONT))),
+                Component.literal(Integer.toString(lower)),
+                Component.literal(Integer.toString(upper))
+        );
     }
 
     public static MutableComponent buildModifiedLevel(int lower, int upper) {

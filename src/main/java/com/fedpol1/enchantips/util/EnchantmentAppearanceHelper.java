@@ -72,13 +72,24 @@ public class EnchantmentAppearanceHelper {
         if(ModOption.ANVIL_COST_SWITCH.getValue()) {
             finalText.append(TooltipHelper.buildSymbolledNumber(
                     TooltipHelper.ANVIL_COST_SYMBOL,
+                    TooltipHelper.ANVIL_COST_TOOLTIP,
                     ench.getAnvilCost(), colorFinal
             )).append(" ");
         }
         if(ModOption.WEIGHT_SWITCH.getValue()) {
             finalText.append(TooltipHelper.buildSymbolledNumber(
                     TooltipHelper.WEIGHT_SYMBOL,
+                    TooltipHelper.WEIGHT_TOOLTIP,
                     ench.getWeight(), colorFinal
+            )).append(" ");
+        }
+        if(ModOption.POWER_SWITCH.getValue()) {
+            finalText.append(TooltipHelper.buildSymbolledNumberRange(
+                    TooltipHelper.POWER_SYMBOL,
+                    TooltipHelper.POWER_TOOLTIP,
+                    enchLevel.getLowestModifiedLevel(),
+                    enchLevel.getHighestModifiedLevel(),
+                    colorFinal
             )).append(" ");
         }
         if(ModOption.ENCHANTMENT_TAGS_SWITCH.getValue() && world != null) {

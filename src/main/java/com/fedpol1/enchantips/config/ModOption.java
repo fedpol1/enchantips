@@ -30,6 +30,7 @@ public class ModOption<T> {
     public static final ModOption<Integer> HIGHLIGHTS_ALPHA_TRADING = ModCategory.PER_ITEMSTACK_HIGHLIGHTS.addOption(new IntegerOption(127, 0, 255), "alpha.trading", 2);
     public static final ModOption<Boolean> ANVIL_COST_SWITCH = ModCategory.PER_ENCHANTMENT_ANVIL_COST.addOption(new BooleanOption(false), "switch", 3);
     public static final ModOption<Boolean> WEIGHT_SWITCH = ModCategory.PER_ENCHANTMENT_WEIGHT.addOption(new BooleanOption(false), "switch", 1);
+    public static final ModOption<Boolean> POWER_SWITCH = ModCategory.PER_ENCHANTMENT_POWER.addOption(new BooleanOption(false), "switch", 2);
     public static final ModOption<Boolean> MAXIMUM_ENCHANTMENT_LEVEL_SWITCH = ModCategory.PER_ENCHANTMENT_MAXIMUM_LEVEL.addOption(new BooleanOption(false), "switch", 1);
     public static final ModOption<Boolean> MAXIMUM_ENCHANTMENT_LEVEL_SWITCH_AT_MAX = ModCategory.PER_ENCHANTMENT_MAXIMUM_LEVEL.addOption(new BooleanOption(true), "switch.at_max", 0);
     public static final ModOption<Boolean> MAXIMUM_ENCHANTMENT_LEVEL_SWITCH_OVER_MAX = ModCategory.PER_ENCHANTMENT_MAXIMUM_LEVEL.addOption(new BooleanOption(true), "switch.over_max", 0);
