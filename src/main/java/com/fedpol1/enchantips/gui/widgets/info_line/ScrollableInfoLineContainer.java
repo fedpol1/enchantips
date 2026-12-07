@@ -88,9 +88,7 @@ public class ScrollableInfoLineContainer extends InfoLineContainer implements In
 
     @Override
     public void refresh(int index) {
-        for(int i = 0; i < this.lines.size(); i++) {
-            this.lines.get(i).refresh(i);
-        }
+        this.refreshCommon();
 
         this.scrollbarHeight = this.getHeight() + 2 * this.padding;
         this.scrollbarX = this.rightAligned() ?

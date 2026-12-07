@@ -117,6 +117,10 @@ public class EnchantmentLevel implements Comparable<EnchantmentLevel> {
         return this.level > this.getEnchantment().getMaxLevel();
     }
 
+    public boolean isSubmax() {
+        return this.level < this.getEnchantment().getMaxLevel();
+    }
+
     public int compareTo(EnchantmentLevel other) {
         // potentially prioritize overlevelled enchantments
         if(ModOption.PRIORITIZE_OVERLEVELLED_ENCHANTMENTS.getValue() && (this.isOvermax() ^ other.isOvermax())) {

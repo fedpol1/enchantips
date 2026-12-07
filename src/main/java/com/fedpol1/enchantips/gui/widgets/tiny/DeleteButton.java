@@ -14,8 +14,7 @@ public class DeleteButton extends BaseSetter<DeleteInfoLine, Object> {
         super(x, y, line);
         this.action = () -> {
             EnchantmentConfigInfoLine parent = (EnchantmentConfigInfoLine) this.line.getParent().getParent();
-            InfoLineContainer grandparent = parent.getParent();
-            grandparent.removeLine(parent);
+            parent.markRemoved();
 
             String toRemove = null;
             for(Map.Entry<String, Node> entry : ModCategory.INDIVIDUAL_ENCHANTMENTS.getNode().getChildren()) {

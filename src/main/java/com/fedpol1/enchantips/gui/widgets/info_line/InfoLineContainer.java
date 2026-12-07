@@ -50,17 +50,6 @@ public class InfoLineContainer implements InfoMultiLine, Renderable, Iterable<In
         this.lines.add(line);
     }
 
-    public void removeLine(InfoLine line) {
-        for(int i = 0; i < this.lines.size(); i++) {
-            if (this.lines.get(i) == line) {
-                this.lines.remove(i);
-                this.refresh(i);
-                this.nearestScrollableParent.refresh(0);
-                break;
-            }
-        }
-    }
-
     @Override
     public @NonNull Iterator<InfoLine> iterator() {
         return new InfoLineIterator(this);
@@ -117,6 +106,19 @@ public class InfoLineContainer implements InfoMultiLine, Renderable, Iterable<In
         if(grandparent == this.nearestScrollableParent) { this.y += this.nearestScrollableParent.scrollHeight; }
         this.width = grandparent.getWidth() - InfoLine.INDENTATION;
         this.height = this.getHeight();
+        this.refreshCommon();
+    }
+
+    protected void refreshCommon() {
+        ArrayList<Integer> toRemove = new ArrayList<>();
+        for (int i = 0; i < this.lines.size(); i++) {
+            if(this.lines.get(i).removed) {
+                toRemove.add(i);
+            }
+        }
+        for(Integer i : toRemove.reversed()) {
+            this.lines.remove(i.intValue());
+        }
         for (int i = 0; i < this.lines.size(); i++) {
             this.lines.get(i).refresh(i);
         }
@@ -145,29 +147,32 @@ public class InfoLineContainer implements InfoMultiLine, Renderable, Iterable<In
     }
 
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
-        boolean ret = false;
         @SuppressWarnings("unchecked")
         ArrayList<InfoLine> linesCopy = (ArrayList<InfoLine>) (lines.clone()); // avoid concurrent modification
         for(InfoLine line : linesCopy) {
-            ret = line.mouseClicked(click, doubled) || ret; // avoid short circuit
+            if(line.mouseClicked(click, doubled)) {
+                return true;
+            }
         }
-        return ret;
+        return false;
     }
 
     public boolean keyPressed(KeyEvent input) {
-        boolean ret = false;
         for(InfoLine line : lines) {
-            ret = ret || line.keyPressed(input);
+            if(line.keyPressed(input)) {
+                return true;
+            }
         }
-        return ret;
+        return false;
     }
 
     public boolean charTyped(CharacterEvent input) {
-        boolean ret = false;
         for(InfoLine line : lines) {
-            ret = ret || line.charTyped(input);
+            if(line.charTyped(input)) {
+                return true;
+            }
         }
-        return ret;
+        return false;
     }
 
     public static class InfoLineIterator implements Iterator<InfoLine> {

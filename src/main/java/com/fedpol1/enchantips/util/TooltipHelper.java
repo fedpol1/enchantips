@@ -40,10 +40,10 @@ public abstract class TooltipHelper {
             style = Style.EMPTY.withColor(ModOption.SWATCHES_FALLBACK_COLOR.getValue().getRGB());
         }
         return Component.translatable(key,
-                Component.object(new AtlasSprite(Identifier.parse("gui"), symbol)).setStyle(style)
+                Component.object(new AtlasSprite(Identifier.parse("gui"), symbol))
                         .append(Component.literal(" ").withStyle(Style.EMPTY.withFont(Symbols.FONT))),
                 Component.literal(Integer.toString(value))
-                );
+                ).setStyle(style);
     }
 
     public static MutableComponent buildSymbolledNumberRange(Identifier symbol, String key, int lower, int upper, int numberColor) {
@@ -52,11 +52,11 @@ public abstract class TooltipHelper {
             style = Style.EMPTY.withColor(ModOption.SWATCHES_FALLBACK_COLOR.getValue().getRGB());
         }
         return Component.translatable(key,
-                Component.object(new AtlasSprite(Identifier.parse("gui"), symbol)).setStyle(style)
+                Component.object(new AtlasSprite(Identifier.parse("gui"), symbol))
                         .append(Component.literal(" ").withStyle(Style.EMPTY.withFont(Symbols.FONT))),
                 Component.literal(Integer.toString(lower)),
                 Component.literal(Integer.toString(upper))
-        );
+        ).setStyle(style);
     }
 
     public static MutableComponent buildModifiedLevel(int lower, int upper) {

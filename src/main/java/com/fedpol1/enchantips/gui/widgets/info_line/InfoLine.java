@@ -38,6 +38,7 @@ public class InfoLine implements Renderable, NarratableEntry {
     protected final ArrayList<BaseSetter<?, ?>> setters;
     protected BaseSetter<?, ?> focusedSetter;
     protected List<FormattedCharSequence> lineSplits;
+    protected boolean removed;
 
     public InfoLine(Component text) {
         this.text = text;
@@ -51,6 +52,7 @@ public class InfoLine implements Renderable, NarratableEntry {
         this.setters = new ArrayList<>();
         this.focusedSetter = null;
         this.lineSplits = new ArrayList<>();
+        this.removed = false;
     }
 
     public int getWidth() {
@@ -149,6 +151,10 @@ public class InfoLine implements Renderable, NarratableEntry {
         this.width = this.parent.getWidth();
         this.lineSplits = Minecraft.getInstance().font.split(this.text, this.width - this.offset);
         this.height = this.getHeight(index);
+    }
+
+    public void markRemoved() {
+        this.removed = true;
     }
 
     public InfoLineContainer getParent() {

@@ -24,6 +24,7 @@ public class ModOption<T> {
     public static final ModOption<Color> GRINDING_EXPERIENCE_COLOR = ModCategory.PER_ITEMSTACK_GRINDING_EXPERIENCE.addOption(new ColorOption(0xafa79f), "color", 0);
     public static final ModOption<Color> GRINDING_EXPERIENCE_VALUE_COLOR = ModCategory.PER_ITEMSTACK_GRINDING_EXPERIENCE.addOption(new ColorOption(0xc7bbaf), "color.value", 0);
     public static final ModOption<Boolean> HIGHLIGHTS_SWITCH = ModCategory.PER_ITEMSTACK_HIGHLIGHTS.addOption(new BooleanOption(false), "switch", 1);
+    public static final ModOption<Boolean> HIGHLIGHTS_SWITCH_SUBMAXIMUM = ModCategory.PER_ITEMSTACK_HIGHLIGHTS.addOption(new BooleanOption(true), "switch.submax", 1);
     public static final ModOption<Boolean> HIGHLIGHTS_SWITCH_OVERRIDE = ModCategory.PER_ITEMSTACK_HIGHLIGHTS.addOption(new BooleanOption(false), "switch.override", 1);
     public static final ModOption<Integer> HIGHLIGHTS_LIMIT = ModCategory.PER_ITEMSTACK_HIGHLIGHTS.addOption(new IntegerOption(4, 0, 16), "limit", 1);
     public static final ModOption<Integer> HIGHLIGHTS_ALPHA_HOTBAR = ModCategory.PER_ITEMSTACK_HIGHLIGHTS.addOption(new IntegerOption(127, 0, 255), "alpha.hotbar", 2);
@@ -55,6 +56,9 @@ public class ModOption<T> {
     public static final ModOption<Boolean> PRIORITIZE_OVERLEVELLED_ENCHANTMENTS = ModCategory.MISCELLANEOUS.addOption(new BooleanOption(true), "prioritize_overmax_enchantments", 1);
     public static final ModOption<Boolean> GLOBAL_NAME_MODIFICATION = ModCategory.MISCELLANEOUS.addOption(new BooleanOption(false), "global_name_modification", 2);
     public static final ModOption<Color> ACTION_COLOR = ModCategory.MISCELLANEOUS_BULK_UPDATE.addOption(new ColorOption(0x000000), "action_color", 1);
+    public static final ModOption<Runnable> PRUNE_ENCHANTMENTS = ModCategory.MISCELLANEOUS_BULK_UPDATE.addOption(new ActionOption(
+            ModConfig::deregisterUnusedEnchantmentConfig
+    ), "prune_enchantments", 1);
     public static final ModOption<Runnable> SET_MIN_COLORS = ModCategory.MISCELLANEOUS_BULK_UPDATE.addOption(new ActionOption(() -> {
         ModCategory.INDIVIDUAL_ENCHANTMENTS.getNode().getChildren().forEach(nodeEntry -> {
             ((EnchantmentGroupNode)nodeEntry.getValue()).setMinColor(ModOption.ACTION_COLOR.getValue());

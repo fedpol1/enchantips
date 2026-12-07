@@ -40,7 +40,8 @@ public abstract class SlotHighlight {
         }
         if(stackAccess.enchantips$enchantmentsVisible() || !ModOption.HIGHLIGHTS_SWITCH_OVERRIDE.getValue()) {
             for (EnchantmentLevel levelData : arrayOfEnchLevel) {
-                if (!ModConfigData.isEnchantmentHighlighted(levelData.getKey())) { continue; }
+                if(!ModConfigData.isEnchantmentHighlighted(levelData.getKey())) { continue; }
+                if(levelData.isSubmax() && !ModOption.HIGHLIGHTS_SWITCH_SUBMAXIMUM.getValue()) { continue; }
                 arrayOfColor.add(levelData.getColor());
             }
         }

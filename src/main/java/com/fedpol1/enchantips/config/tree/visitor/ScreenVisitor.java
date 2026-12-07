@@ -48,6 +48,7 @@ public class ScreenVisitor implements TreeVisitor {
         ((InfoMultiLine) data).addLine(collapsible);
 
         Level world = Minecraft.getInstance().level;
+        DeleteInfoLine deleteLine = new DeleteInfoLine(Component.translatable("enchantips.config.individual_enchantments.delete.option_title"));
         if(world != null) {
             Optional<Holder.Reference<Enchantment>> enchantmentReference = world
                     .registryAccess()
@@ -63,14 +64,10 @@ public class ScreenVisitor implements TreeVisitor {
                     tagLine.addLine(Component.literal("#").append(Component.literal(tag.location().toString())));
                 }
             } else {
-                collapsible.addLine(
-                        new DeleteInfoLine(Component.translatable("enchantips.config.individual_enchantments.delete.option_title"))
-                );
+                collapsible.addLine(deleteLine);
             }
         } else {
-            collapsible.addLine(
-                    new DeleteInfoLine(Component.translatable("enchantips.config.individual_enchantments.delete.option_title"))
-            );
+            collapsible.addLine(deleteLine);
         }
 
         for(Map.Entry<String, Node> current : n.getChildren()) {
