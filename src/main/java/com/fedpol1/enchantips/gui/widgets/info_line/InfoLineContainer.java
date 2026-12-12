@@ -132,9 +132,9 @@ public class InfoLineContainer implements InfoMultiLine, Renderable, Iterable<In
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor extractor) {
         for(InfoLine info : lines) {
-            info.extractRenderState(extractor, mouseX, mouseY, delta);
+            info.extractRenderState(extractor);
         }
     }
 

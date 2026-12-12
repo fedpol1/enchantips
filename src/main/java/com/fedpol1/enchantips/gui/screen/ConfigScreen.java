@@ -14,6 +14,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 public class ConfigScreen extends BaseScreen {
 
@@ -28,9 +29,9 @@ public class ConfigScreen extends BaseScreen {
         this.saveAllLineContainer.addLine(this.saveAllLine);
     }
 
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(extractor, mouseX, mouseY, delta);
-        this.saveAllLineContainer.extractRenderState(extractor, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor extractor) {
+        super.extractRenderState(extractor);
+        this.saveAllLineContainer.extractRenderState(extractor);
     }
 
     @Override
@@ -45,28 +46,28 @@ public class ConfigScreen extends BaseScreen {
 
     // no mouseScrolled override for the saveAllLineContainer
 
-    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+    public boolean mouseClicked(@NonNull MouseButtonEvent click, boolean doubled) {
         if(super.mouseClicked(click, doubled)) {
             return true;
         }
         return this.saveAllLineContainer.mouseClicked(click, doubled);
     }
 
-    public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
+    public boolean mouseDragged(@NonNull MouseButtonEvent click, double offsetX, double offsetY) {
         if(super.mouseDragged(click, offsetX, offsetY)) {
             return true;
         }
         return this.saveAllLineContainer.mouseDragged(click, offsetX, offsetY);
     }
 
-    public boolean keyPressed(KeyEvent input) {
+    public boolean keyPressed(@NonNull KeyEvent input) {
         if(super.keyPressed(input)) {
             return true;
         }
         return this.saveAllLineContainer.keyPressed(input);
     }
 
-    public boolean charTyped(CharacterEvent input) {
+    public boolean charTyped(@NonNull CharacterEvent input) {
         if(super.charTyped(input)) {
             return true;
         }

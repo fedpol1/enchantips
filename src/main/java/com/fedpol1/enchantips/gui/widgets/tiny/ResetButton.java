@@ -30,8 +30,8 @@ public class ResetButton extends BaseSetter<ConfigInfoLine<?>, Object> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id("config/reset"));
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
+        super.extractRenderState(extractor, EnchantipsClient.id("config/reset"));
     }
 
     @Override

@@ -40,8 +40,8 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
     }
 
     @Inject(method = "<init>(Lnet/minecraft/world/inventory/AnvilMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V", at = @At(value = "TAIL"))
-    public void enchantips$init(AnvilMenu handler, Inventory inventory, Component title, CallbackInfo ci) {
-        enchantipsHandler = new AnvilMenu(handler.containerId, inventory);
+    public void enchantips$init(AnvilMenu menu, Inventory inventory, Component title, CallbackInfo ci) {
+        enchantipsHandler = new AnvilMenu(menu.containerId, inventory);
     }
 
     @Inject(method = "slotChanged(Lnet/minecraft/world/inventory/AbstractContainerMenu;ILnet/minecraft/world/item/ItemStack;)V", at = @At(value = "TAIL"))
@@ -53,10 +53,10 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
             return;
         }
         if(ModOption.ANVIL_SWAP_BUTTON_SWITCH.getValue()) {
-            this.addRenderableOnly(ENCHANTIPS_ANVIL_WARNING_SMALL_WIDGET);
+            this.addRenderableWidget(ENCHANTIPS_ANVIL_WARNING_SMALL_WIDGET);
         }
         else {
-            this.addRenderableOnly(ENCHANTIPS_ANVIL_WARNING_LARGE_WIDGET);
+            this.addRenderableWidget(ENCHANTIPS_ANVIL_WARNING_LARGE_WIDGET);
         }
     }
 

@@ -5,19 +5,22 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [
+    "AbstractContainerMenuMixin",
     "AnvilScreenMixin",
     "ClientBundleTooltipMixin",
     "ClientPacketListenerMixin",
-    "EnchantmentMixin",
-    "AbstractContainerMenuMixin",
+    "EditBoxAccessor",
     "EnchantmentMenuMixin",
+    "EnchantmentMixin",
+    "EnchantmentOptionButtonAccessor",
     "EnchantmentScreenMixin",
-    "AbstractContainerScreenMixin",
     "HudMixin",
     "ItemEnchantmentsMixin",
     "ItemStackMixin",
     "MerchantScreenMixin",
-    "BuiltInRegistriesMixin"
+    "SlotWidgetMixin",
+    "TooltipAccessor",
+    "TooltipMixin"
   ],
   "server": [],
   "injectors": {

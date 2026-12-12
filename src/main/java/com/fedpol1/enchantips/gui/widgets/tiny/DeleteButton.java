@@ -33,7 +33,7 @@ public class DeleteButton extends BaseSetter<DeleteInfoLine, Object> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id("config/delete"));
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
+        super.extractRenderState(extractor, EnchantipsClient.id("config/delete"));
     }
 }

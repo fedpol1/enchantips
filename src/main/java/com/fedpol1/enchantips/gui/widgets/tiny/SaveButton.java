@@ -19,8 +19,8 @@ public class SaveButton extends BaseSetter<ConfigInfoLine<?>, Object> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id("config/save"));
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
+        super.extractRenderState(extractor, EnchantipsClient.id("config/save"));
     }
 
     @Override

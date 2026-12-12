@@ -4,10 +4,10 @@ import com.fedpol1.enchantips.gui.widgets.info_line.InfoLine;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,7 +27,7 @@ public abstract class BaseSetter<T extends InfoLine, U> {
         Minecraft
                 .getInstance()
                 .getSoundManager()
-                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     public BaseSetter(int x, int y, T line) {
@@ -71,25 +71,25 @@ public abstract class BaseSetter<T extends InfoLine, U> {
 
     public abstract boolean canTrigger();
 
-    public abstract void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta);
+    public abstract void extractRenderState(GuiGraphicsExtractor extractor);
 
-    protected void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta, Identifier texture) {
+    protected void extractRenderState(GuiGraphicsExtractor extractor, Identifier texture) {
         String namespace = texture.getNamespace();
         String path = texture.getPath();
         if(!this.canTrigger()) {
             path = path + "_disabled";
         }
-        if(this.isWithin(mouseX, mouseY) || this.isFocused()) {
+        if(this.isWithin(extractor.mouseX(), extractor.mouseY()) || this.isFocused()) {
             path = path + "_hover";
         }
         List<Component> tooltipText = this.getTooltip();
-        if(tooltipText != null && (this.isWithin(mouseX, mouseY) || this.isFocused())) {
-            int tooltipX = this.isFocused() ? this.x : mouseX;
-            int tooltipY = this.isFocused() ? this.y : mouseY;
+        if(tooltipText != null && (this.isWithin(extractor.mouseX(), extractor.mouseY()) || this.isFocused())) {
+            int tooltipX = this.isFocused() ? this.x : extractor.mouseX();
+            int tooltipY = this.isFocused() ? this.y : extractor.mouseY();
             extractor.setComponentTooltipForNextFrame(Minecraft.getInstance().font, tooltipText, tooltipX, tooltipY);
         }
         extractor.blitSprite(
-                RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+                GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
                 Identifier.fromNamespaceAndPath(namespace, path),
                 this.x, this.y,
                 this.getWidth(), this.getHeight()

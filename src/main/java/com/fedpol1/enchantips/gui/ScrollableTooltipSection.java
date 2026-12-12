@@ -11,10 +11,6 @@ import net.minecraft.network.chat.contents.PlainTextContents;
 
 public class ScrollableTooltipSection {
 
-    private static ScrollableTooltipSection activeSection; // there can only be one; handled screens set this to null every frame
-    private static ScrollableTooltipSection previousNonEmpty;
-    public static final ScrollableTooltipSection EMPTY = new ScrollableTooltipSection(new ArrayList<>(), 1);
-
     private final List<Component> text;
     private final int lineLimit;
     private int position;
@@ -23,23 +19,6 @@ public class ScrollableTooltipSection {
         this.text = text;
         this.position = 0;
         this.lineLimit = limit;
-    }
-
-    public static void setActiveSection(ScrollableTooltipSection s) {
-        if(s == null) {
-            throw new IllegalStateException("Active scrollable tooltip section cannot be null.");
-        }
-        if(ScrollableTooltipSection.activeSection != ScrollableTooltipSection.EMPTY) {
-            ScrollableTooltipSection.previousNonEmpty = ScrollableTooltipSection.activeSection;
-        }
-        if(s != ScrollableTooltipSection.previousNonEmpty) { // if active section actually changes, reset position
-            s.position = 0;
-        }
-        ScrollableTooltipSection.activeSection = s;
-    }
-
-    public static ScrollableTooltipSection getActiveSection() {
-        return ScrollableTooltipSection.activeSection;
     }
 
     public void scroll(int step) {

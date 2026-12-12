@@ -30,9 +30,9 @@ public class ActionButton extends BaseSetter<ConfigInfoLine<Runnable>, Runnable>
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
         String path = "config/action";
-        super.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id(path));
+        super.extractRenderState(extractor, EnchantipsClient.id(path));
     }
 
     @Override

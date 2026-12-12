@@ -7,13 +7,14 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -75,7 +76,7 @@ public class InfoLine implements Renderable, NarratableEntry {
         return this.nearestScrollableParent.rightAligned();
     }
 
-    public void renderText(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    public void renderText(GuiGraphicsExtractor extractor) {
         Font renderer = Minecraft.getInstance().font;
 
         extractor.enableScissor(
@@ -104,17 +105,17 @@ public class InfoLine implements Renderable, NarratableEntry {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        if(!this.shouldRender(extractor, mouseX, mouseY, delta)) { return; }
+    public void extractRenderState(@NonNull GuiGraphicsExtractor extractor) {
+        if(!this.shouldRender(extractor)) { return; }
         if(this.parent != null && this.parent.getParent() != null &&
                 this.parent.getParent().isCollapsed()
         ) { return; }
 
-        boolean isWithinSetter = this.setters.stream().anyMatch(setter -> setter.isWithin(mouseX, mouseY));
+        boolean isWithinSetter = this.setters.stream().anyMatch(setter -> setter.isWithin(extractor.mouseX(), extractor.mouseY()));
         if(this.isFocused() || isWithinSetter) {
             String path = "enchantment_info/focused" + (this.rightAligned() ? "_alt" : "") + (this.isFocused() ? "_hover" : "");
             extractor.blitSprite(
-                    RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+                    GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
                     Identifier.fromNamespaceAndPath(EnchantipsClient.MODID, path),
                     this.rightAligned() ? this.x + this.width + 1 : this.x - 10, this.y,
                     9, 9
@@ -122,12 +123,12 @@ public class InfoLine implements Renderable, NarratableEntry {
         }
 
         for(BaseSetter<?, ?> setter : this.setters) {
-            setter.extractRenderState(extractor, mouseX, mouseY, delta);
+            setter.extractRenderState(extractor);
         }
-        this.renderText(extractor, mouseX, mouseY, delta);
+        this.renderText(extractor);
     }
 
-    public boolean shouldRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public boolean shouldRender(GuiGraphicsExtractor extractor) {
         if(this.y < this.nearestScrollableParent.y) { return false; }
         if(this.y >= this.nearestScrollableParent.y + this.nearestScrollableParent.height) { return false; }
         return true;
@@ -326,12 +327,12 @@ public class InfoLine implements Renderable, NarratableEntry {
     }
 
     @Override
-    public @NonNull NarrationPriority narrationPriority() {
-        return NarrationPriority.FOCUSED;
+    public void updateNarration(@NonNull NarrationElementOutput output) {
+        return;
     }
 
     @Override
-    public void updateNarration(@NonNull NarrationElementOutput output) {
-        return;
+    public @NonNull NarrationPriority narrationPriority(@NonNull NarrationTrigger narrationTrigger) {
+        return NarrationPriority.FOCUSED;
     }
 }

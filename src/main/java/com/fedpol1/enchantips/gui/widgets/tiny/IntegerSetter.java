@@ -9,7 +9,7 @@ public class IntegerSetter extends TextSetter<Integer> {
     public IntegerSetter(int x, int y, IntegerConfigInfoLine line, Integer value) {
         super(x, y, line, value);
         this.textField = new TextField(this.x, this.y, line, line.getMaximumDigits(), "-0123456789");
-        this.textField.setText(this.getStringValue());
+        this.textField.setValue(this.getStringValue());
     }
 
     @Override
@@ -33,11 +33,6 @@ public class IntegerSetter extends TextSetter<Integer> {
         return this.textField.getWidth() + 2;
     }
 
-    public void setValue(int i) {
-        this.value = i;
-        this.textField.setText(this.getStringValue());
-    }
-
     @Override
     public void setPosition(int x, int y) {
         super.setPosition(x, y);
@@ -45,8 +40,8 @@ public class IntegerSetter extends TextSetter<Integer> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        this.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id("config/integer_setter"));
-        this.textField.extractRenderState(extractor, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
+        this.extractRenderState(extractor, EnchantipsClient.id("config/integer_setter"));
+        this.textField.extractRenderState(extractor);
     }
 }

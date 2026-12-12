@@ -24,8 +24,8 @@ public class CollapsibleButton extends BaseSetter<CollapsibleInfoLine, Object> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
         String path = this.collapsed ? "enchantment_info/expand" : "enchantment_info/collapse";
-        super.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id(path));
+        super.extractRenderState(extractor, EnchantipsClient.id(path));
     }
 }

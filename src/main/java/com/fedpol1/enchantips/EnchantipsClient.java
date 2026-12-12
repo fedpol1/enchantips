@@ -1,5 +1,6 @@
 package com.fedpol1.enchantips;
 
+import com.fedpol1.enchantips.config.ModConfig;
 import com.fedpol1.enchantips.event.EnchantmentScreenEvents;
 import com.fedpol1.enchantips.gui.screen.EnchantmentInfoScreen;
 import com.fedpol1.enchantips.resources.SymbolSetReloadListener;
@@ -10,6 +11,7 @@ import com.fedpol1.enchantips.util.EnchantmentSeedSearcher;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
@@ -34,17 +36,19 @@ public class EnchantipsClient implements ClientModInitializer {
             InputConstants.Type.KEYBOARD,
             InputConstants.UNKNOWN.getValue(), // unbound by default
             KeyMapping.Category.MISC
-    ));
+    ), KeyMappingContext.IN_GAME);
 
     private static final KeyMapping CONTEXT_RESET_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.enchantips.context.reset",
             InputConstants.Type.KEYBOARD,
             InputConstants.UNKNOWN.getValue(), // unbound by default
             KeyMapping.Category.MISC
-    ));
+    ), KeyMappingContext.IN_SCREEN);
 
     @Override
     public void onInitializeClient() {
+        ModConfig.registerConfig();
+
         ScreenEvents.BEFORE_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if(screen instanceof EnchantmentScreen) {
                 ScreenMouseEvents.afterMouseScroll(screen).register(EnchantmentScreenEvents::onScroll);

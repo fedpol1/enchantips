@@ -4,14 +4,15 @@ import com.fedpol1.enchantips.EnchantipsClient;
 import com.fedpol1.enchantips.gui.widgets.info_line.InfoLine;
 import com.fedpol1.enchantips.gui.widgets.info_line.ScrollableInfoLineContainer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public abstract class BaseScreen extends Screen {
 
@@ -42,21 +43,21 @@ public abstract class BaseScreen extends Screen {
         this.windowHeight -= extra;
     }
 
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(extractor, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor extractor) {
+        super.extractRenderState(extractor);
         this.extractWindow(extractor);
-        this.lines.extractRenderState(extractor, mouseX, mouseY, delta);
+        this.lines.extractRenderState(extractor);
     }
 
     public void extractWindow(GuiGraphicsExtractor extractor) {
         this.calculateDimensions();
         extractor.blitSprite(
-                RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+                GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
                 BaseScreen.BACKGROUND_TEXTURE,
                 this.windowX, this.windowY, this.windowWidth, this.windowHeight
         );
         extractor.blitSprite(
-                RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+                GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
                 BaseScreen.FRAME_TEXTURE,
                 this.windowX, this.windowY, this.windowWidth, this.windowHeight
         );
@@ -78,15 +79,15 @@ public abstract class BaseScreen extends Screen {
         return false;
     }
 
-    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+    public boolean mouseClicked(@NonNull MouseButtonEvent click, boolean doubled) {
         return this.lines.mouseClicked(click, doubled);
     }
 
-    public boolean mouseDragged(MouseButtonEvent click, double offsetX, double offsetY) {
+    public boolean mouseDragged(@NonNull MouseButtonEvent click, double offsetX, double offsetY) {
         return this.lines.mouseDragged(click, offsetX, offsetY);
     }
 
-    public boolean keyPressed(KeyEvent input) {
+    public boolean keyPressed(@NonNull KeyEvent input) {
         if(super.keyPressed(input)) {
             return true;
         }
@@ -94,7 +95,7 @@ public abstract class BaseScreen extends Screen {
         return true;
     }
 
-    public boolean charTyped(CharacterEvent input) {
+    public boolean charTyped(@NonNull CharacterEvent input) {
         return this.lines.charTyped(input);
     }
 

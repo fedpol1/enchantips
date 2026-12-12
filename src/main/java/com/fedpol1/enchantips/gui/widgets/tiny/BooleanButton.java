@@ -19,8 +19,8 @@ public class BooleanButton extends BaseSetter<ConfigInfoLine<Boolean>, Boolean> 
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
         String path = this.value ? "config/true" : "config/false";
-        super.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id(path));
+        super.extractRenderState(extractor, EnchantipsClient.id(path));
     }
 }

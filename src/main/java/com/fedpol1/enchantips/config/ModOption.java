@@ -3,6 +3,7 @@ package com.fedpol1.enchantips.config;
 import com.fedpol1.enchantips.EnchantipsClient;
 import com.fedpol1.enchantips.config.data.*;
 import com.fedpol1.enchantips.config.tree.EnchantmentGroupNode;
+import com.fedpol1.enchantips.mixin.TooltipAccessor;
 
 import java.awt.Color;
 
@@ -53,6 +54,7 @@ public class ModOption<T> {
     public static final ModOption<Boolean> ANVIL_SWAP_WARNING_SWITCH = ModCategory.MISCELLANEOUS_WIDGETS.addOption(new BooleanOption(true), "anvil_swap_warning.switch", 1);
     public static final ModOption<Color> UNBREAKABLE_COLOR = ModCategory.MISCELLANEOUS_UNBREAKABLE.addOption(new ColorOption(0x00dfff), "color", 1);
     public static final ModOption<Boolean> UNBREAKABLE_HIGHLIGHT = ModCategory.MISCELLANEOUS_UNBREAKABLE.addOption(new BooleanOption(true), "highlight", 1);
+    public static final ModOption<Integer> TOOLTIP_WIDTH = ModCategory.MISCELLANEOUS.addOption(new IntegerOption(TooltipAccessor.getMaxWidth(), 20, 8000), "tooltip_width", 1);
     public static final ModOption<Boolean> PRIORITIZE_OVERLEVELLED_ENCHANTMENTS = ModCategory.MISCELLANEOUS.addOption(new BooleanOption(true), "prioritize_overmax_enchantments", 1);
     public static final ModOption<Boolean> GLOBAL_NAME_MODIFICATION = ModCategory.MISCELLANEOUS.addOption(new BooleanOption(false), "global_name_modification", 2);
     public static final ModOption<Color> ACTION_COLOR = ModCategory.MISCELLANEOUS_BULK_UPDATE.addOption(new ColorOption(0x000000), "action_color", 1);

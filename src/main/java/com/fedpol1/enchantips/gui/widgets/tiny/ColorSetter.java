@@ -12,7 +12,7 @@ public class ColorSetter extends TextSetter<Color> {
         super(x, y, line, color);
         this.textField = new TextField(this.x + 9, this.y, line, 6, "0123456789abcdefABCDEF");
         this.value = color;
-        this.textField.setText(this.getStringValue());
+        this.textField.setValue(this.getStringValue());
     }
 
     @Override
@@ -43,11 +43,11 @@ public class ColorSetter extends TextSetter<Color> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        this.extractRenderState(extractor, mouseX, mouseY, delta, EnchantipsClient.id("config/color_setter"));
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
+        this.extractRenderState(extractor, EnchantipsClient.id("config/color_setter"));
         if(this.value != null) {
             extractor.fill(this.x + 1, this.y + 1, this.x + 8, this.y + 8, this.value.getRGB() & 0xffffff | 0xff000000);
         }
-        this.textField.extractRenderState(extractor, mouseX, mouseY, delta);
+        this.textField.extractRenderState(extractor);
     }
 }

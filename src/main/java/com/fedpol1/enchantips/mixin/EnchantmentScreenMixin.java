@@ -1,22 +1,23 @@
 package com.fedpol1.enchantips.mixin;
 
-import com.fedpol1.enchantips.accessor.EnchantmentAccess;
 import com.fedpol1.enchantips.accessor.EnchantmentMenuAccess;
+import com.fedpol1.enchantips.accessor.EnchantmentScreenAccess;
 import com.fedpol1.enchantips.config.ModOption;
 import com.fedpol1.enchantips.gui.ScrollableTooltipSection;
 import com.fedpol1.enchantips.util.*;
-import org.spongepowered.asm.mixin.Mixin;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.client.gui.components.inventory.EnchantmentOptionButton;
+import net.minecraft.network.chat.CommonComponents;
+import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+
 import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,14 @@ import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 @Mixin(EnchantmentScreen.class)
-public abstract class EnchantmentScreenMixin implements EnchantmentAccess {
+public abstract class EnchantmentScreenMixin implements EnchantmentScreenAccess {
+
+    @Mutable @Final @Shadow
+    private final EnchantmentOptionButton[] enchantmentOptions;
+
+    protected EnchantmentScreenMixin(EnchantmentOptionButton[] enchantmentOptions) {
+        this.enchantmentOptions = enchantmentOptions;
+    }
 
     @Inject(method = "containerTick()V", at = @At(value = "RETURN"))
     private void enchantips$updateMenu(CallbackInfo ci) {
@@ -37,20 +45,23 @@ public abstract class EnchantmentScreenMixin implements EnchantmentAccess {
         }
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
-            slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/EnchantmentScreen;isHovering(IIIIDD)Z")),
-            at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 0, shift = At.Shift.AFTER),
-            locals = LocalCapture.CAPTURE_FAILHARD)
-    public void enchantips$renderExtraEnchantments(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float ignored, CallbackInfo ci, float f, boolean bl, int i, int j, int k, Optional<Holder.Reference<Enchantment>> optional, int l, int m, List<Component> list)
-    throws IllegalStateException {
-        if(optional.isEmpty()) { return; }
+    @WrapMethod(method = "getClue(I)Lnet/minecraft/network/chat/Component;")
+    public Component enchantips$renderExtraEnchantments(
+            int index,
+            Operation<Component> original
+    ) throws IllegalStateException {
+        Component clue = original.call(index);
+        if(clue == null) {
+            return null;
+        }
+        List<Component> list = new ArrayList<>();
+        list.add(clue);
         EnchantmentScreen t = (EnchantmentScreen) (Object)this;
         EnchantmentMenu handler = t.getMenu();
         boolean fullHint = ((EnchantmentMenuAccess)handler).enchantips$isSeeded() && ModOption.ENCHANTMENT_SEED_SWITCH.getValue();
         if(fullHint && ModOption.EXTRA_ENCHANTMENTS_SWITCH.getValue()) {
-            ScrollableTooltipSection section = ((EnchantmentMenuAccess)handler).enchantips$getHint(j);
+            ScrollableTooltipSection section = ((EnchantmentMenuAccess)handler).enchantips$getHint(index);
             if(section != null) {
-                ScrollableTooltipSection.setActiveSection(section);
                 list.addAll(section.getShownTextAll());
             }
         }
@@ -70,22 +81,27 @@ public abstract class EnchantmentScreenMixin implements EnchantmentAccess {
             }
         }
         if(ModOption.ENCHANTING_POWER_SWITCH.getValue() && !fullHint) {
-            IntBounds bounds = ((EnchantmentMenuAccess)handler).enchantips$getPowerBounds(j);
+            IntBounds bounds = ((EnchantmentMenuAccess)handler).enchantips$getPowerBounds(index);
             if(bounds != null) {
                 list.add(TooltipHelper.buildModifiedLevel(bounds.lower(), bounds.upper()));
             }
         }
         if(!fullHint && ModOption.EXTRA_ENCHANTMENTS_SWITCH.getValue()) {
-            ScrollableTooltipSection section = ((EnchantmentMenuAccess)handler).enchantips$getHint(j);
+            ScrollableTooltipSection section = ((EnchantmentMenuAccess)handler).enchantips$getHint(index);
             if(section != null) {
-                ScrollableTooltipSection.setActiveSection(section);
                 list.addAll(section.getShownTextAll());
             }
         }
+        return CommonComponents.joinLines(list);
     }
 
-    @Redirect(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/Enchantment;getFullname(Lnet/minecraft/core/Holder;I)Lnet/minecraft/network/chat/Component;"))
+    @Redirect(method = "getClue(I)Lnet/minecraft/network/chat/Component;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/Enchantment;getFullname(Lnet/minecraft/core/Holder;I)Lnet/minecraft/network/chat/Component;"))
     private Component enchantips$modifyClueName(Holder<Enchantment> enchantment, int level) {
         return EnchantmentAppearanceHelper.getName(EnchantmentLevel.of(enchantment.value(), level));
+    }
+
+    @Unique
+    public EnchantmentOptionButton[] enchantips$getOptionButtons() {
+        return this.enchantmentOptions;
     }
 }

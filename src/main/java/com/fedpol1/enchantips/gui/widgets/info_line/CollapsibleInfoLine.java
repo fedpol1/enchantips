@@ -7,6 +7,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 public class CollapsibleInfoLine extends InfoLine implements InfoMultiLine, Renderable {
 
@@ -66,10 +67,10 @@ public class CollapsibleInfoLine extends InfoLine implements InfoMultiLine, Rend
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(extractor, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor extractor) {
+        super.extractRenderState(extractor);
         if(!this.isCollapsed()) {
-            this.lines.extractRenderState(extractor, mouseX, mouseY, delta);
+            this.lines.extractRenderState(extractor);
         }
     }
 
