@@ -2,49 +2,36 @@
 Mod that enhances tooltips related to enchanting or enchantments.
 
 ## Dependencies
-+ Minecraft 26.3 or greater
-+ Fabric Loader 0.19.5 or greater
-+ Fabric API 0.162.0 or greater
++ Minecraft 26.4 or greater
++ Fabric Loader 0.20.1 or greater
++ Fabric API 0.169.3 or greater
 
-**For Configuration:**
-+ Mod Menu 21.0.0 or greater
+### For Configuration
++ Mod Menu 22.0.0 or greater
 
 ## Features
 
-**Repair Cost:** any item that was worked in an anvil has an added penalty for future operations, this can be made visible.
+### The following per-enchantment values are optionally visible:
+  - **Anvil Cost:** a value multiplied by the enchantment level that dictates how much it costs to apply via anvil.
+  - **Weight:** a value that dictates how often the enchantment appears as an offer in the enchanting table.
+  - **Maximum Level**
+  - **Power:** a range of values that dictates which where an enchantment can appear in the enchantment table. Does not correspond 1:1 with actual visible level offers.
+  - **Targets:** the items the enchantment is applicable to. Anvil-only items are indicated uniquely.
+  - **Tags:** internal sets that the enchantment is a part of.
 
-**Enchantability:** each tool has an inherent value that determines how well it responds to getting enchanted; this can be made visible.
+### The following per-itemstack values are optionally visible:
+  - **Repair Cost:** the penalty applied when working this itemstack in an anvil
+  - **Grinding Experience:** the amount of experience you get when passing the itemstack through a grindstone.
+  - **Enchantability:** a bonus applied to the level offer in an enchanting table for this itemstack.
 
-**Enchantment Anvil Cost:** This is a per-enchantment value that indicates how much it costs to add via an anvil; this can be made visible.
+### The following enchanting aids are optional:
+  - **Enchanting Power:** when enchanting an item, the game modifies the given level offer (e.g. level 30 enchantment) and uses that modified value to determine which enchantments you get. The best-guess range is displayed.
+  - **Enchantment Seed:** enchantment offers are generated from a single number which does not change until an item is successfully enchanted. Enchantips attempts to make this number visible, and if successful, can show the real list of enchantments on every table offer.
+  - **Anvil Optimizer:** indicates whether an anvil operation could have its price reduced (with the result item remaining unchanged) by swapping the items. There is also a one-click button that swaps the items for you, but _using the button could flag anticheats on servers._
 
-**Enchantment Weight:** This is a per-enchantment value that indicates how often it appears in the enchantment table; this can be made visible.
+### Miscellaneous features:
+  - **Enchantment Sorting:** enchantments in tooltips are sorted according to user configuration.
+  - **Item Highlights:** enchanted items optionally have a highlighted background. Highlights are also sorted according to user configuration.
+  - **Enchantment Info Screen:** a screen that shows per-enchantment values all in one place. Openable via a configurable keybind.
 
-**Enchantment Targets:** The set of items that the enchantment can go on, either through an enchanting table or through an anvil. This can be made visible as a series of icons next to the enchantment name. By default, only items which are applicable to vanilla survival are listed, but more may be added via resource packs.
-
-**Enchantment Tags:** The set of tags an enchantment is a member of. This can be made visible as a series of icons next to the enchantment name. By default, only tags that are applicable to vanilla survival are listed (curse, tradeable, etc.) but more may be added via resource packs.
-
-**Enchanting Power:** When enchanting an item, the game modifies the given level offer (e.g. level 30 enchantment) and uses that modified value to determine which enchantments you get. Enchantips gives a range of possible values that this value could be and displays it.
-
-**Enchantment Seed:** Enchantment offers are generated from a single number. Enchantips attempts to make this number visible, and if successful, can show the real list of enchantments on every table offer.
-
-**Anvil Optimizer:** Sometimes, swapping the two input items in an anvil reduces the cost of the operation without influencing the output enchantments. Enchantips adds an indicator that displays when an operation could be optimized like this and also a button that swaps the items for you with one click. _Note that using the button could flag anticheats on servers._
-
-**Enchantment Sorting:** Enchantips sorts enchantments in item tooltips.
-
-**Item Highlights:** Enchantips highlights slots with enchanted items in them.
-
-**Enchantment Info Screen:** Press a configurable keybind to view every enchantment and some of its internal values.
-
-## Item Highlights
-
-Enchantips gives the option to highlight enchanted items based on the enchantments they have. Highlighting a slot with multiple enchantments is supported. 
-
-By default, every normal (non-treasure non-curse) enchantment has the same settings. You will need to configure colors manually to leverage this feature fully.
-
-You can also configure the order in which enchantments are highlighted. As an example, you can set the mod to prioritize mending so mending will always be the leftmost highlight in the slot. This also influences enchantment tooltip sorting, so mending would also be the topmost enchantment in the item's tooltip.
-
-## Configuration
-
-Nearly every feature is configurable, however not all features are enabled by default. Enchantments in item tooltips are always sorted, there is no way to disable this.
-
-For per-enchantment configuration, you will need to enter a world to initialize the configuration. This is because enchantments are defined per-world. On later game sessions, before entering a world, any previously saved per-enchantment configurations will have an _Enchantips: Unknown_ title; this is also due to enchantments being defined per-world. There is no guarantee of enchantment names staying consistent since the enchantment definition may change between worlds.
+For per-enchantment configuration, you will need to enter a world to initialize the configuration since enchantments are defined per-world. On later game sessions, before entering a world, any previously saved per-enchantment configurations will have an _Enchantips: Unknown_ title until entering a world that defines it.

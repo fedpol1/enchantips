@@ -5,7 +5,7 @@
   "enchantment.enchantips.unknown": "Enchantips: Unknown",
 
   "enchantips.gui.enchantment_info": "Enchantment Information",
-  "enchantips.gui.enchantment_info.max_level": "Max Level: %s",
+  "enchantips.gui.enchantment_info.max_level": "Maximum Level: %s",
   "enchantips.gui.enchantment_info.weight": "Weight: %s",
   "enchantips.gui.enchantment_info.anvil_cost": "Anvil Cost: %s",
   "enchantips.gui.enchantment_info.power": "Enchanting Power",
